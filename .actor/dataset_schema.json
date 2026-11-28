@@ -1,9 +1,40 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "timestamp": {
+        "type": "string",
+        "title": "Timestamp",
+        "description": "ISO-8601 UTC timestamp of the live official tariff query."
+      },
+      "destination": {
+        "type": "string",
+        "title": "Destination Market",
+        "description": "Primary destination customs jurisdiction (US, UK, or EU)."
+      },
+      "commodityCode": {
+        "type": "string",
+        "title": "Official HS / HTS Code",
+        "description": "Matched official Harmonized System tariff code."
+      },
+      "commodityDescription": {
+        "type": "string",
+        "title": "Commodity Description",
+        "description": "Official government tariff schedule commodity description."
+      },
+      "summary": {
+        "type": "object",
+        "title": "Executive Summary",
+        "description": "Key savings, duty exposure, optimal origin, and alert counts."
+      }
+    },
+    "additionalProperties": true
+  },
   "views": {
     "overview": {
-      "title": "TariffEdge Summary",
+      "title": "TariffEdge Overview",
       "transformation": {
         "fields": [
           "timestamp",

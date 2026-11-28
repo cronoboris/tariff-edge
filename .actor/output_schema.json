@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "TariffEdge Global Duty Intelligence Output",
+  "description": "Structured official US (USITC HTS), UK (HMRC), and EU (TARIC) tariff schedules, FTA savings, landed-cost simulation, and multi-origin sourcing arbitrage results.",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Tariff & Arbitrage Dataset Items",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "fullReport": {
+      "type": "string",
+      "title": "Full JSON Intelligence Report",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
