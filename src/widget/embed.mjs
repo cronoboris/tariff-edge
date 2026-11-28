@@ -107,7 +107,7 @@ export function renderWidgetScript(baseUrl = 'https://tariff-edge.onrender.com')
         insuranceUsd: Math.round((Number(elVal.value) || 10000) * 0.003),
         quantity: 1
       };
-      var headers = { 'Content-Type': 'application/json' };
+      var headers = { 'Content-Type': 'application/json', 'X-TariffEdge-Client': 'embed-widget' };
       if (proKey) headers['x-api-key'] = proKey;
 
       var r = await fetch(API_BASE + '/api/v1/landed-cost', {

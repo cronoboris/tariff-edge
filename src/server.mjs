@@ -53,7 +53,7 @@ function sendJson(res, status, data, extraHeaders = {}) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-api-key, x-rapidapi-proxy-secret',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-api-key, x-rapidapi-proxy-secret, x-tariffedge-client',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'X-Content-Type-Options': 'nosniff',
     ...extraHeaders
@@ -120,7 +120,7 @@ export function createServer() {
       if (req.method === 'OPTIONS') {
         res.writeHead(204, {
           'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-api-key, x-rapidapi-proxy-secret',
+          'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-api-key, x-rapidapi-proxy-secret, x-tariffedge-client',
           'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
         });
         return res.end();

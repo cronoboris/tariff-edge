@@ -211,7 +211,7 @@
         const origins = document.getElementById('arb-origins').value.split(',').map((s) => s.trim()).filter(Boolean);
         const res = await fetch('/api/v1/sourcing-arbitrage', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-TariffEdge-Client': 'web-ui' },
           body: JSON.stringify({
             hsCode: document.getElementById('arb-hs').value.trim(),
             query: document.getElementById('arb-q').value.trim(),
@@ -262,7 +262,7 @@
       try {
         const res = await fetch('/api/v1/lookup', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-TariffEdge-Client': 'web-ui' },
           body: JSON.stringify({
             hsCode: document.getElementById('lk-hs').value.trim(),
             query: document.getElementById('lk-q').value.trim(),
@@ -298,7 +298,7 @@
         const skus = JSON.parse(document.getElementById('batch-json').value);
         const res = await fetch('/api/v1/batch-audit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-api-key': 'te_demo_sandbox_key' },
           body: JSON.stringify({ skus })
         });
         const data = await res.json();
@@ -323,7 +323,7 @@
         const skus = JSON.parse(document.getElementById('batch-json').value);
         const res = await fetch('/api/v1/batch-audit?format=csv', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-api-key': 'te_demo_sandbox_key' },
           body: JSON.stringify({ skus })
         });
         const csv = await res.text();

@@ -154,7 +154,36 @@ async function run() {
     assert.ok(leadRes.leadId.startsWith('ld_'));
     console.log('[PASS 8/8] Embeddable Widget (/widget, /widget.js) + Quote Lead Capture OK');
 
-    console.log('\nALL 8 PRODUCTION VERIFICATION CHECKS PASSED.');
+    // 9. Strict Anti-Bypass Guard (REQUIRE_API_KEY=1 + RAPIDAPI_PROXY_SECRET)
+    process.env.REQUIRE_API_KEY = '1';
+    process.env.RAPIDAPI_PROXY_SECRET = 'test_rapid_secret_xyz';
+    const rawBypass = await fetch(`${base}/api/v1/lookup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hsCode: '850760' })
+    });
+    assert.equal(rawBypass.status, 401, 'Raw direct API bypass must be blocked with 401');
+
+    const rapidOk = await fetch(`${base}/api/v1/lookup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-rapidapi-proxy-secret': 'test_rapid_secret_xyz' },
+      body: JSON.stringify({ hsCode: '850760', jurisdictions: ['US'] })
+    });
+    assert.equal(rapidOk.status, 200, 'Valid RapidAPI proxy secret must pass with 200');
+
+    const widgetOk = await fetch(`${base}/api/v1/landed-cost`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-TariffEdge-Client': 'embed-widget',
+        Origin: 'https://example-freight.com'
+      },
+      body: JSON.stringify({ hsCode: '850760', originCountry: 'KR', destination: 'US', customsValueUsd: 50000 })
+    });
+    assert.equal(widgetOk.status, 200, 'Rate-limited embedded widget must continue working');
+    console.log('[PASS 9/9] Anti-Bypass Guard OK (raw curl=401, RapidAPI secret=200, embed widget=200)');
+
+    console.log('\nALL 9 PRODUCTION VERIFICATION CHECKS PASSED.');
   } finally {
     server.close();
   }
