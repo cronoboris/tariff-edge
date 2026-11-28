@@ -2,7 +2,7 @@
 
 > **원칙**: 과장된 형용사(revolutionary, game-changing), 이모지 남발, 뻔한 불릿 나열을 100% 제거했습니다.
 > 레딧·해커뉴스에서 가장 반응이 좋은 **"짧고 담백하게 뭘 만들었고 어떤 한계가 있는지 사실만 말하는 개발자 톤"**으로 작성했습니다.
-> *(Render 배포 후 `<YOUR_RENDER_URL>` 부분만 실제 주소 예: `https://tariff-edge.onrender.com`으로 바꿔 복사·게시하세요.)*
+> *(Render 배포 후 `https://tariff-edge.onrender.com` 부분만 실제 주소 예: `https://tariff-edge.onrender.com`으로 바꿔 복사·게시하세요.)*
 
 ---
 
@@ -15,7 +15,7 @@
   ```
   I got tired of seeing static or paywalled customs calculators ($50+/mo just to embed a basic widget), so I built a lightweight Shadow DOM widget backed directly by the official USITC HTS, UK HMRC Trade Tariff, and EU TARIC (XI) APIs.
 
-  Live configurator: <YOUR_RENDER_URL>/widget
+  Live configurator: https://tariff-edge.onrender.com/widget
 
   You pick a default HS code/destination/theme, copy one <script> line, and drop it into WordPress, Shopify, Webflow, or plain HTML. No signup needed for the free tier.
 
@@ -41,7 +41,7 @@
   ```
   Sharing a small tool I put together in case any freight forwarders, customs brokers, or cross-border store owners want a live duty calculator on their own site without paying $50-100/mo or hardcoding rates.
 
-  Configurator / demo: <YOUR_RENDER_URL>/widget
+  Configurator / demo: https://tariff-edge.onrender.com/widget
 
   It pulls live rates straight from USITC (US), HMRC (UK), and TARIC (EU), handles US MPF + UK/EU VAT, and runs inside a Shadow DOM so it won't mess up your site's CSS. You can also toggle on a basic quote-request field that forwards shipment details (HS code, origin, FOB value) to a Zapier/Make/Slack webhook.
 
@@ -64,7 +64,7 @@
 
   I noticed {{company_name}} handles international freight/customs, so I wanted to share a free 1-line calculator widget I built that pulls live US (USITC), UK (HMRC), and EU (TARIC) duty rates + landed cost.
 
-  You can preview it and grab the embed snippet here (no signup): <YOUR_RENDER_URL>/widget
+  You can preview it and grab the embed snippet here (no signup): https://tariff-edge.onrender.com/widget
   It also has a built-in "Request Quote" toggle that sends the visitor's HS code, origin, and FOB value straight to your team's webhook/CRM.
 
   If you ever want the attribution badge removed or custom branding, I offer a white-label tier, otherwise feel free to use the free version as long as you want.
