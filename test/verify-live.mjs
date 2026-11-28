@@ -132,10 +132,29 @@ async function run() {
     const seoHtml = await (await fetch(`${base}/tariff/850760`)).text();
     assert.ok(seoHtml.includes('HS 850760'));
     const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
-    assert.ok(sitemap.includes('/tariffs') && sitemap.includes('/tariff/850760'));
-    console.log('[PASS 7/7] OpenAPI 3.1 + /tariffs Directory + /tariff/850760 + /sitemap.xml OK');
+    assert.ok(sitemap.includes('/tariffs') && sitemap.includes('/widget') && sitemap.includes('/tariff/850760'));
+    console.log('[PASS 7/8] OpenAPI 3.1 + /tariffs Directory + /tariff/850760 + /sitemap.xml OK');
 
-    console.log('\nALL 7 PRODUCTION VERIFICATION CHECKS PASSED.');
+    // 8. Embeddable Shadow DOM Widget + Quote Lead Capture API
+    const widgetPage = await (await fetch(`${base}/widget`)).text();
+    assert.ok(widgetPage.includes('Free Embeddable Live Duty'));
+    const widgetJs = await (await fetch(`${base}/widget.js`)).text();
+    assert.ok(widgetJs.includes('attachShadow') && widgetJs.includes('Powered by TariffEdge'));
+    const leadRes = await (await fetch(`${base}/api/v1/widget/lead`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'importer@acme-logistics.com',
+        sourceHost: 'acme-freight.example',
+        classificationCode: '8507.60.00',
+        estimatedLandedCostUsd: 104800
+      })
+    })).json();
+    assert.equal(leadRes.ok, true);
+    assert.ok(leadRes.leadId.startsWith('ld_'));
+    console.log('[PASS 8/8] Embeddable Widget (/widget, /widget.js) + Quote Lead Capture OK');
+
+    console.log('\nALL 8 PRODUCTION VERIFICATION CHECKS PASSED.');
   } finally {
     server.close();
   }

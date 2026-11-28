@@ -54,6 +54,7 @@ export function buildSitemapXml(baseUrl = 'https://tariff-edge.onrender.com') {
   const cleanBase = baseUrl.replace(/\/$/, '');
   const urls = [
     `${cleanBase}/`,
+    `${cleanBase}/widget`,
     `${cleanBase}/tariffs`,
     ...HIGH_VALUE_HS_CATALOG.map((item) => `${cleanBase}/tariff/${item.code}`)
   ];
@@ -171,6 +172,7 @@ export async function renderProgrammaticTariffPage(hsCode, originCountry = 'CN')
     <div class="nav">
       <a class="logo" href="/">TariffEdge · Global Duty Intelligence</a>
       <div style="display:flex;gap:16px">
+        <a href="/widget">Free Embed Widget</a>
         <a href="/tariffs">All HS Codes</a>
         <a href="/?hs=${esc(cleanCode)}">Arbitrage Calculator →</a>
       </div>

@@ -21,6 +21,7 @@ import { handleMcpRpc } from './mcp/handler.mjs';
 import { authorizeAndMeter, provisionApiKey, getMetricsSummary } from './monetization/billing.mjs';
 import { buildSitemapXml, renderProgrammaticTariffPage, renderTariffDirectoryPage } from './seo/programmatic.mjs';
 import { buildOpenApiSpec } from './docs/openapi.mjs';
+import { renderWidgetScript, renderWidgetConfiguratorPage } from './widget/embed.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const INDEX_HTML_PATH = path.resolve(__dirname, '../public/index.html');
@@ -152,6 +153,55 @@ export function createServer() {
       if (req.method === 'GET' && pathname === '/tariffs') {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
         return res.end(renderTariffDirectoryPage());
+      }
+
+      if (req.method === 'GET' && pathname === '/widget') {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(renderWidgetConfiguratorPage(baseUrl));
+      }
+
+      if (req.method === 'GET' && pathname === '/widget.js') {
+        res.writeHead(200, {
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': 'public, max-age=600'
+        });
+        return res.end(renderWidgetScript(baseUrl));
+      }
+
+      if (req.method === 'POST' && pathname === '/api/v1/widget/lead') {
+        const body = await readJsonBody(req);
+        const email = String(body.email || '').trim();
+        if (!email || !email.includes('@')) {
+          return sendJson(res, 400, { ok: false, error: 'Valid email is required' });
+        }
+        const leadRecord = {
+          ts: new Date().toISOString(),
+          email,
+          sourceHost: String(body.sourceHost || 'unknown'),
+          classificationCode: body.classificationCode || null,
+          estimatedLandedCostUsd: body.estimatedLandedCostUsd ?? null,
+          shipment: body.shipment || null
+        };
+        const dataDir = path.resolve(process.cwd(), 'data');
+        if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+        fs.appendFileSync(path.join(dataDir, 'leads.jsonl'), JSON.stringify(leadRecord) + '\n');
+
+        let forwarded = false;
+        const webhookUrl = String(body.webhookUrl || '').trim();
+        if (webhookUrl && /^https:\/\//i.test(webhookUrl)) {
+          try {
+            const fw = await fetch(webhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(leadRecord)
+            });
+            forwarded = fw.ok;
+          } catch {
+            forwarded = false;
+          }
+        }
+        return sendJson(res, 201, { ok: true, forwarded, leadId: `ld_${Date.now()}` });
       }
 
       const seoMatch = pathname.match(/^\/tariff\/([0-9]{4,10})\/?$/);
