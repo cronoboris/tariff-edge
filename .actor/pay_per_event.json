@@ -1,0 +1,29 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "recommendedEvents": [
+    {
+      "eventName": "tariff-lookup",
+      "title": "Multi-Jurisdiction Tariff Lookup",
+      "description": "Real-time US + UK + EU tariff & FTA lookup per query.",
+      "suggestedPriceUsd": 0.005
+    },
+    {
+      "eventName": "landed-cost-simulation",
+      "title": "Landed-Cost & FTA Savings Simulation",
+      "description": "Complete FOB/CIF duty, MPF, VAT, and FTA savings computation.",
+      "suggestedPriceUsd": 0.015
+    },
+    {
+      "eventName": "sourcing-arbitrage-analysis",
+      "title": "Multi-Origin Sourcing Arbitrage Report",
+      "description": "Cross-country origin ranking with annualized duty savings & Section 301/remedy alerts.",
+      "suggestedPriceUsd": 0.03
+    },
+    {
+      "eventName": "batch-sku-audit-item",
+      "title": "Batch SKU Compliance Audit (Per SKU)",
+      "description": "Per-SKU tariff compliance & exposure check inside a batch portfolio run.",
+      "suggestedPriceUsd": 0.01
+    }
+  ]
+}

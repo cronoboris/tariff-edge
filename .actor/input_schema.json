@@ -1,0 +1,99 @@
+{
+  "title": "TariffEdge Global Duty & Landed-Cost Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Operation Mode",
+      "type": "string",
+      "description": "Choose what intelligence operation to execute.",
+      "default": "sourcing_arbitrage",
+      "enum": [
+        "lookup",
+        "landed_cost",
+        "sourcing_arbitrage",
+        "batch_audit"
+      ],
+      "enumTitles": [
+        "Multi-Jurisdiction Tariff Lookup (US + UK + EU)",
+        "Landed-Cost & FTA Savings Simulation",
+        "Multi-Origin Sourcing Arbitrage Optimizer",
+        "Batch SKU Compliance & Duty Exposure Audit"
+      ]
+    },
+    "hsCode": {
+      "title": "HS / HTS Code (4 to 10 digits)",
+      "type": "string",
+      "description": "Harmonized System code, e.g. '850760' or '8507.60.00'. Optional if query is provided.",
+      "editor": "textfield",
+      "prefill": "850760"
+    },
+    "query": {
+      "title": "Product Description / Keyword",
+      "type": "string",
+      "description": "Product name or keyword (e.g. 'lithium-ion battery', 'aluminum extrusion', 'cotton t-shirt').",
+      "editor": "textfield",
+      "prefill": "lithium-ion battery"
+    },
+    "originCountry": {
+      "title": "Origin Country (ISO-2)",
+      "type": "string",
+      "description": "2-letter origin country code (e.g. CN, KR, VN, MX, DE, JP).",
+      "editor": "textfield",
+      "default": "CN"
+    },
+    "destination": {
+      "title": "Destination Market",
+      "type": "string",
+      "description": "Primary destination market for landed_cost, sourcing_arbitrage, or batch_audit.",
+      "default": "US",
+      "enum": ["US", "UK", "EU"]
+    },
+    "jurisdictions": {
+      "title": "Jurisdictions (for lookup mode)",
+      "type": "array",
+      "description": "Markets to compare in parallel.",
+      "default": ["US", "UK", "EU"],
+      "editor": "stringList"
+    },
+    "origins": {
+      "title": "Candidate Origins (for sourcing_arbitrage mode)",
+      "type": "array",
+      "description": "Origin countries to rank by lowest landed cost and trade-remedy risk.",
+      "default": ["CN", "VN", "KR", "MX", "DE", "JP"],
+      "editor": "stringList"
+    },
+    "customsValueUsd": {
+      "title": "Shipment FOB Customs Value (USD)",
+      "type": "number",
+      "default": 100000
+    },
+    "freightUsd": {
+      "title": "Freight Cost (USD)",
+      "type": "number",
+      "default": 4500
+    },
+    "insuranceUsd": {
+      "title": "Insurance Cost (USD)",
+      "type": "number",
+      "default": 300
+    },
+    "quantity": {
+      "title": "Unit Quantity",
+      "type": "integer",
+      "default": 1000
+    },
+    "shipmentsPerYear": {
+      "title": "Shipments Per Year (for annualized savings)",
+      "type": "integer",
+      "default": 12
+    },
+    "skus": {
+      "title": "Batch SKU List (for batch_audit mode)",
+      "type": "array",
+      "description": "Array of objects: [{ skuId, hsCode, query, originCountry, destination, customsValueUsd, freightUsd, quantity }]",
+      "editor": "json",
+      "default": []
+    }
+  }
+}

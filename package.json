@@ -1,0 +1,19 @@
+{
+  "name": "tariff-edge",
+  "version": "1.0.0",
+  "description": "Automated Multi-Jurisdiction Trade Tariff, FTA Savings & Landed-Cost Intelligence Engine (US USITC + UK HMRC + EU TARIC) — Apify PPE/MCP Actor + REST API + Programmatic Web App",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "apify": "node src/apify-main.mjs",
+    "test": "node test/verify-live.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "apify": "^3.2.6"
+  }
+}

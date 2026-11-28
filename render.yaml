@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tariff-edge
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node src/server.mjs"
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REQUIRE_API_KEY
+        value: "0"
+      - key: RAPIDAPI_PROXY_SECRET
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false

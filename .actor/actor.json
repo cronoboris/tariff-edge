@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "tariff-edge-global-duty-intelligence",
+  "title": "Global Tariff, HS Code, FTA & Landed-Cost Intelligence (US + UK + EU)",
+  "description": "Real-time cross-jurisdiction customs duty rates, FTA preferential savings, Section 301/trade-remedy alerts, landed-cost simulation, and multi-origin sourcing arbitrage across official USITC, UK HMRC, and EU TARIC APIs.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

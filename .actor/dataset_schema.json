@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "TariffEdge Summary",
+      "transformation": {
+        "fields": [
+          "timestamp",
+          "destination",
+          "commodityCode",
+          "commodityDescription",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "timestamp": { "label": "Timestamp", "format": "date" },
+          "destination": { "label": "Market", "format": "text" },
+          "commodityCode": { "label": "HS/HTS Code", "format": "text" },
+          "commodityDescription": { "label": "Commodity", "format": "text" },
+          "summary": { "label": "Executive Summary", "format": "object" }
+        }
+      }
+    }
+  }
+}

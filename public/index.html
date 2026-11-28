@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TariffEdge — Automated Global Tariff, FTA &amp; Sourcing Arbitrage Engine</title>
+  <style>
+    :root {
+      --bg: #080c17;
+      --panel: #101729;
+      --panel-2: #151f36;
+      --border: #243252;
+      --text: #eaf0ff;
+      --muted: #93a6cc;
+      --accent: #10b981;
+      --accent-2: #3b82f6;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .pill { font-size: .75rem; padding: 4px 10px; border-radius: 999px; background: #132544; border: 1px solid #2b4b82; color: #93c5fd; font-weight: 600; }
+    .hero { margin-bottom: 24px; }
+    .hero h2 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.03em; }
+    .hero p { margin: 0; color: var(--muted); max-width: 780px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: .9rem; }
+    .tab.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    label { display: block; font-size: .76rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+    input, select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: .92rem; font-family: inherit; }
+    button.primary { background: var(--accent); color: #042818; border: none; border-radius: 10px; padding: 11px 20px; font-weight: 800; cursor: pointer; font-size: .92rem; }
+    button.primary:disabled { opacity: .6; cursor: wait; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi .k-label { font-size: .75rem; color: var(--muted); text-transform: uppercase; }
+    .kpi .k-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; color: #fff; }
+    .kpi .k-val.green { color: var(--accent); }
+    .kpi .k-sub { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: .75rem; text-transform: uppercase; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+    .b-green { background: #064e3b; color: #6ee7b7; }
+    .b-warn { background: #451a03; color: #fcd34d; }
+    .b-red { background: #450a0a; color: #fca5a5; }
+    .b-blue { background: #1e3a8a; color: #bfdbfe; }
+    pre { background: #050811; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: .82rem; color: #a7f3d0; }
+    .hidden { display: none; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .price-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .price-card.featured { border-color: var(--accent); }
+    .price-amt { font-size: 1.8rem; font-weight: 800; margin: 8px 0; color: var(--accent); }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip { background: var(--panel-2); border: 1px solid var(--border); color: #cbd5e1; padding: 5px 10px; border-radius: 999px; font-size: .78rem; cursor: pointer; }
+    .chip:hover { border-color: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="dot"></div>
+        <h1>TariffEdge</h1>
+        <span class="pill">LIVE OFFICIAL USITC · UK HMRC · EU TARIC</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span class="pill">REST API + MCP + Apify PPE</span>
+        <a href="/tariffs" style="color:#93c5fd;font-size:.82rem;text-decoration:none">HS Directory</a>
+        <a href="/openapi.json" style="color:#93c5fd;font-size:.82rem;text-decoration:none">OpenAPI 3.1</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <h2>Find Legal Tariff Arbitrage &amp; True Landed Cost in Seconds</h2>
+      <p>Zero stale tables. Real-time official government customs APIs across the US, UK, and EU—detecting FTA duty-free routes, MPF waivers, VAT impact, and Section 301 / anti-dumping alerts automatically.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="arbitrage">1. Sourcing Arbitrage Optimizer</button>
+      <button class="tab" data-tab="lookup">2. US / UK / EU Live Lookup</button>
+      <button class="tab" data-tab="batch">3. Batch SKU Compliance Audit</button>
+      <button class="tab" data-tab="api">4. API / MCP &amp; Pricing</button>
+    </div>
+
+    <!-- TAB 1: SOURCING ARBITRAGE -->
+    <section id="tab-arbitrage" class="card">
+      <div class="quick-chips">
+        <span style="font-size:.78rem;color:var(--muted);padding:5px 2px">Quick Presets:</span>
+        <button class="chip" onclick="loadPreset('850760','lithium-ion battery','US',150000)">850760 · Lithium Batteries</button>
+        <button class="chip" onclick="loadPreset('760429','aluminum extrusion','US',200000)">760429 · Aluminum Extrusions</button>
+        <button class="chip" onclick="loadPreset('610910','cotton t-shirt','US',80000)">610910 · Cotton Apparel</button>
+        <button class="chip" onclick="loadPreset('330499','skincare cosmetics','UK',60000)">330499 · Cosmetics → UK</button>
+      </div>
+      <div class="form-grid">
+        <div><label>HS Code (4-10 digits)</label><input id="arb-hs" value="850760" /></div>
+        <div><label>Or Product Keyword</label><input id="arb-q" value="lithium-ion battery" /></div>
+        <div>
+          <label>Destination Market</label>
+          <select id="arb-dest">
+            <option value="US">United States (USITC HTS)</option>
+            <option value="UK">United Kingdom (HMRC)</option>
+            <option value="EU">European Union (TARIC)</option>
+          </select>
+        </div>
+        <div><label>Candidate Origins (ISO-2)</label><input id="arb-origins" value="CN,VN,KR,MX,DE,JP" /></div>
+        <div><label>Shipment FOB Value (USD)</label><input id="arb-val" type="number" value="100000" /></div>
+        <div><label>Shipments / Year</label><input id="arb-freq" type="number" value="12" /></div>
+      </div>
+      <button class="primary" id="btn-arb" onclick="runArbitrage()">Run Live Sourcing Arbitrage</button>
+      <div id="out-arb" style="margin-top:20px"></div>
+    </section>
+
+    <!-- TAB 2: MULTI-JURISDICTION LOOKUP -->
+    <section id="tab-lookup" class="card hidden">
+      <div class="form-grid">
+        <div><label>HS Code</label><input id="lk-hs" value="850760" /></div>
+        <div><label>Product Keyword</label><input id="lk-q" placeholder="Optional if HS code set" /></div>
+        <div><label>Origin Country (ISO-2)</label><input id="lk-origin" value="KR" /></div>
+      </div>
+      <button class="primary" id="btn-lk" onclick="runLookup()">Query US + UK + EU Live</button>
+      <div id="out-lk" style="margin-top:20px"></div>
+    </section>
+
+    <!-- TAB 3: BATCH AUDIT -->
+    <section id="tab-batch" class="card hidden">
+      <label>SKU Portfolio JSON (Up to 50 SKUs per API call)</label>
+      <textarea id="batch-json" rows="7">[
+  { "skuId": "EV-BATT-01", "hsCode": "850760", "originCountry": "CN", "destination": "US", "customsValueUsd": 120000 },
+  { "skuId": "EV-BATT-KR", "hsCode": "850760", "originCountry": "KR", "destination": "US", "customsValueUsd": 120000 },
+  { "skuId": "APPAREL-01", "hsCode": "610910", "originCountry": "VN", "destination": "US", "customsValueUsd": 50000 }
+]</textarea>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="btn-batch" onclick="runBatch()">Run Batch Compliance Audit</button>
+        <button class="tab" onclick="downloadBatchCsv()">Download Executive CSV</button>
+      </div>
+      <div id="out-batch" style="margin-top:20px"></div>
+    </section>
+
+    <!-- TAB 4: API / MCP & PRICING -->
+    <section id="tab-api" class="card hidden">
+      <h3 style="margin-top:0">Self-Serve B2B API &amp; AI Agent MCP Pricing</h3>
+      <div class="pricing-grid" style="margin-bottom:22px">
+        <div class="price-card">
+          <div class="badge b-blue">APIFY / MCP PAY-PER-EVENT</div>
+          <div class="price-amt">$0.005–$0.03</div>
+          <p style="color:var(--muted);font-size:.85rem">Per event via Apify Store &amp; MCP agents. Zero monthly minimum, instant billing.</p>
+        </div>
+        <div class="price-card featured">
+          <div class="badge b-green">PRO API · MOST POPULAR</div>
+          <div class="price-amt">$49<span style="font-size:.9rem;color:var(--muted)">/mo</span></div>
+          <p style="color:var(--muted);font-size:.85rem">5,000 API/MCP calls/mo · US + UK + EU live schedules · Sourcing Arbitrage + FTA Savings.</p>
+        </div>
+        <div class="price-card">
+          <div class="badge b-blue">GROWTH B2B</div>
+          <div class="price-amt">$199<span style="font-size:.9rem;color:var(--muted)">/mo</span></div>
+          <p style="color:var(--muted);font-size:.85rem">30,000 calls/mo · Batch SKU Audits · Webhook Tariff Change Alerts · Priority SLA.</p>
+        </div>
+        <div class="price-card">
+          <div class="badge b-warn">ENTERPRISE ERP</div>
+          <div class="price-amt">$499<span style="font-size:.9rem;color:var(--muted)">/mo</span></div>
+          <p style="color:var(--muted);font-size:.85rem">250,000 calls/mo · Dedicated MCP endpoint · Custom HS cross-walk &amp; broker routing.</p>
+        </div>
+      </div>
+      <h4>REST API Example</h4>
+      <pre>curl -X POST http://localhost:3000/api/v1/sourcing-arbitrage \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: te_demo_sandbox_key" \
+  -d '{"hsCode":"850760","destination":"US","origins":["CN","VN","KR","MX"],"customsValueUsd":100000,"shipmentsPerYear":12}'</pre>
+      <h4>Native MCP JSON-RPC Example (for Claude / Cursor / Enterprise Agents)</h4>
+      <pre>curl -X POST http://localhost:3000/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"analyze_sourcing_arbitrage","arguments":{"hsCode":"850760","destination":"US"}}}'</pre>
+    </section>
+  </div>
+
+  <script>
+    const fmt = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['arbitrage', 'lookup', 'batch', 'api'].forEach((t) => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== btn.dataset.tab);
+        });
+      });
+    });
+
+    function loadPreset(hs, q, dest, val) {
+      document.getElementById('arb-hs').value = hs;
+      document.getElementById('arb-q').value = q;
+      document.getElementById('arb-dest').value = dest;
+      document.getElementById('arb-val').value = val;
+      runArbitrage();
+    }
+
+    async function runArbitrage() {
+      const btn = document.getElementById('btn-arb');
+      const out = document.getElementById('out-arb');
+      btn.disabled = true;
+      out.innerHTML = '<p style="color:#93c5fd">Querying live official government customs schedules...</p>';
+      try {
+        const origins = document.getElementById('arb-origins').value.split(',').map((s) => s.trim()).filter(Boolean);
+        const res = await fetch('/api/v1/sourcing-arbitrage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            hsCode: document.getElementById('arb-hs').value.trim(),
+            query: document.getElementById('arb-q').value.trim(),
+            destination: document.getElementById('arb-dest').value,
+            origins,
+            customsValueUsd: Number(document.getElementById('arb-val').value) || 100000,
+            shipmentsPerYear: Number(document.getElementById('arb-freq').value) || 12
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Request failed');
+        const s = data.summary;
+        const rows = data.rankedOrigins.map((r) => `
+          <tr>
+            <td><strong>#${r.rank}</strong></td>
+            <td><strong>${r.originName}</strong> (${r.originCountry})</td>
+            <td><span class="badge ${r.effectiveRatePct === 0 ? 'b-green' : 'b-blue'}">${r.effectiveRatePct}%</span></td>
+            <td>${r.appliedBasis}</td>
+            <td>${fmt(r.dutyUsd)}</td>
+            <td>${fmt(r.mpfUsd)}</td>
+            <td><strong>${fmt(r.totalLandedExVatUsd)}</strong></td>
+            <td>${r.riskAlertCount > 0 ? `<span class="badge b-red">${r.riskAlertCount} Alert(s)</span>` : `<span class="badge b-green">Clean</span>`}</td>
+          </tr>`).join('');
+
+        out.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi"><div class="k-label">Optimal Sourcing Origin</div><div class="k-val green">${s.bestOriginName} (${s.bestRatePct}%)</div><div class="k-sub">${s.bestAppliedBasis}</div></div>
+            <div class="kpi"><div class="k-label">Savings / Shipment</div><div class="k-val green">${fmt(s.savingsPerShipmentUsd)}</div><div class="k-sub">vs ${s.highestCostOrigin} (${s.highestCostRatePct}%)</div></div>
+            <div class="kpi"><div class="k-label">Projected Annual Savings</div><div class="k-val green">${fmt(s.projectedAnnualSavingsUsd)}</div><div class="k-sub">${s.shipmentsPerYear} shipments/yr</div></div>
+            <div class="kpi"><div class="k-label">Official Code</div><div class="k-val" style="font-size:1.15rem">${data.commodityCode}</div><div class="k-sub">${(data.commodityDescription || '').slice(0, 68)}</div></div>
+          </div>
+          <table>
+            <thead><tr><th>Rank</th><th>Origin</th><th>Eff. Rate</th><th>Tariff Basis</th><th>Duty</th><th>MPF</th><th>Landed (ex-VAT)</th><th>Risk</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      } catch (err) {
+        out.innerHTML = `<p style="color:#fca5a5">Error: ${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runLookup() {
+      const btn = document.getElementById('btn-lk');
+      const out = document.getElementById('out-lk');
+      btn.disabled = true;
+      out.innerHTML = '<p style="color:#93c5fd">Fetching USITC + UK HMRC + EU TARIC in parallel...</p>';
+      try {
+        const res = await fetch('/api/v1/lookup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            hsCode: document.getElementById('lk-hs').value.trim(),
+            query: document.getElementById('lk-q').value.trim(),
+            originCountry: document.getElementById('lk-origin').value.trim() || 'CN',
+            jurisdictions: ['US', 'UK', 'EU']
+          })
+        });
+        const data = await res.json();
+        const cards = ['US', 'UK', 'EU'].map((j) => {
+          const item = data.jurisdictions?.[j]?.bestMatch;
+          if (!item) return `<div class="kpi"><div class="k-label">${j}</div><div class="k-val">N/A</div></div>`;
+          return `<div class="kpi">
+            <div class="k-label">${data.jurisdictions[j].jurisdictionName}</div>
+            <div class="k-val green">${item.effectiveRate?.raw || item.effectiveRate?.adValoremPct + '%'}</div>
+            <div class="k-sub">Code: <strong>${item.code}</strong> · ${item.appliedBasis} · VAT ${item.vatRatePct}%</div>
+            <div class="k-sub" style="margin-top:6px;color:#cbd5e1">${(item.description || '').slice(0, 110)}</div>
+          </div>`;
+        }).join('');
+        out.innerHTML = `<div class="kpi-grid">${cards}</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+      } catch (err) {
+        out.innerHTML = `<p style="color:#fca5a5">Error: ${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runBatch() {
+      const btn = document.getElementById('btn-batch');
+      const out = document.getElementById('out-batch');
+      btn.disabled = true;
+      out.innerHTML = '<p style="color:#93c5fd">Auditing SKU portfolio...</p>';
+      try {
+        const skus = JSON.parse(document.getElementById('batch-json').value);
+        const res = await fetch('/api/v1/batch-audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ skus })
+        });
+        const data = await res.json();
+        const s = data.summary;
+        out.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi"><div class="k-label">SKUs Audited</div><div class="k-val">${s.successfullyAudited} / ${s.totalSkusSubmitted}</div></div>
+            <div class="kpi"><div class="k-label">Total Duty Exposure</div><div class="k-val">${fmt(s.totalDutyExposureUsd)}</div></div>
+            <div class="kpi"><div class="k-label">Active FTA Savings</div><div class="k-val green">${fmt(s.totalFtaSavingsUsd)}</div></div>
+            <div class="kpi"><div class="k-label">High-Risk Remedy SKUs</div><div class="k-val" style="color:#fca5a5">${s.highRiskAlertSkus}</div></div>
+          </div>
+          <pre>${JSON.stringify(data, null, 2)}</pre>`;
+      } catch (err) {
+        out.innerHTML = `<p style="color:#fca5a5">Error: ${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function downloadBatchCsv() {
+      try {
+        const skus = JSON.parse(document.getElementById('batch-json').value);
+        const res = await fetch('/api/v1/batch-audit?format=csv', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ skus })
+        });
+        const csv = await res.text();
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'tariff-edge-audit.csv';
+        a.click();
+      } catch (err) {
+        alert('CSV export error: ' + err.message);
+      }
+    }
+
+    // Auto-populate HS code from URL query (?hs=850760)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('hs')) {
+      document.getElementById('arb-hs').value = params.get('hs');
+      document.getElementById('arb-q').value = '';
+    }
+  </script>
+</body>
+</html>
