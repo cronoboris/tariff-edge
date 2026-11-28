@@ -1,12 +1,14 @@
 {
   "title": "TariffEdge Global Duty & Landed-Cost Input",
+  "description": "Configure live US (USITC HTS), UK (HMRC), and EU (TARIC) tariff lookups, landed-cost simulations, multi-origin sourcing arbitrage, or batch SKU audits.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "mode": {
       "title": "Operation Mode",
       "type": "string",
-      "description": "Choose what intelligence operation to execute.",
+      "description": "Choose which trade intelligence operation to execute.",
+      "editor": "select",
       "default": "sourcing_arbitrage",
       "enum": [
         "lookup",
@@ -24,21 +26,21 @@
     "hsCode": {
       "title": "HS / HTS Code (4 to 10 digits)",
       "type": "string",
-      "description": "Harmonized System code, e.g. '850760' or '8507.60.00'. Optional if query is provided.",
+      "description": "Harmonized System code, e.g. '850760' or '8507.60.00'. Optional if Product Description / Keyword is provided.",
       "editor": "textfield",
       "prefill": "850760"
     },
     "query": {
       "title": "Product Description / Keyword",
       "type": "string",
-      "description": "Product name or keyword (e.g. 'lithium-ion battery', 'aluminum extrusion', 'cotton t-shirt').",
+      "description": "Product name or keyword (e.g. 'lithium-ion battery', 'solar panels', 'cotton t-shirt').",
       "editor": "textfield",
       "prefill": "lithium-ion battery"
     },
     "originCountry": {
       "title": "Origin Country (ISO-2)",
       "type": "string",
-      "description": "2-letter origin country code (e.g. CN, KR, VN, MX, DE, JP).",
+      "description": "2-letter ISO origin country code (e.g. CN, KR, VN, MX, DE, JP).",
       "editor": "textfield",
       "default": "CN"
     },
@@ -46,52 +48,68 @@
       "title": "Destination Market",
       "type": "string",
       "description": "Primary destination market for landed_cost, sourcing_arbitrage, or batch_audit.",
+      "editor": "select",
       "default": "US",
-      "enum": ["US", "UK", "EU"]
+      "enum": ["US", "UK", "EU"],
+      "enumTitles": [
+        "United States (USITC HTS)",
+        "United Kingdom (HMRC)",
+        "European Union (EU TARIC)"
+      ]
     },
     "jurisdictions": {
       "title": "Jurisdictions (for lookup mode)",
       "type": "array",
-      "description": "Markets to compare in parallel.",
+      "description": "List of destination markets to query in parallel (US, UK, EU).",
       "default": ["US", "UK", "EU"],
       "editor": "stringList"
     },
     "origins": {
       "title": "Candidate Origins (for sourcing_arbitrage mode)",
       "type": "array",
-      "description": "Origin countries to rank by lowest landed cost and trade-remedy risk.",
+      "description": "Origin country ISO-2 codes to compare and rank by lowest total landed cost.",
       "default": ["CN", "VN", "KR", "MX", "DE", "JP"],
       "editor": "stringList"
     },
     "customsValueUsd": {
       "title": "Shipment FOB Customs Value (USD)",
-      "type": "number",
+      "type": "integer",
+      "description": "Declared customs FOB value of the shipment in US dollars.",
+      "editor": "number",
       "default": 100000
     },
     "freightUsd": {
       "title": "Freight Cost (USD)",
-      "type": "number",
+      "type": "integer",
+      "description": "International ocean or air freight cost in US dollars.",
+      "editor": "number",
       "default": 4500
     },
     "insuranceUsd": {
       "title": "Insurance Cost (USD)",
-      "type": "number",
+      "type": "integer",
+      "description": "Cargo transit insurance cost in US dollars.",
+      "editor": "number",
       "default": 300
     },
     "quantity": {
       "title": "Unit Quantity",
       "type": "integer",
+      "description": "Total number of units in the shipment for unit landed-cost calculation.",
+      "editor": "number",
       "default": 1000
     },
     "shipmentsPerYear": {
-      "title": "Shipments Per Year (for annualized savings)",
+      "title": "Shipments Per Year",
       "type": "integer",
+      "description": "Annual shipment frequency used to calculate projected yearly tariff savings.",
+      "editor": "number",
       "default": 12
     },
     "skus": {
       "title": "Batch SKU List (for batch_audit mode)",
       "type": "array",
-      "description": "Array of objects: [{ skuId, hsCode, query, originCountry, destination, customsValueUsd, freightUsd, quantity }]",
+      "description": "JSON array of SKU objects: [{ skuId, hsCode, query, originCountry, destination, customsValueUsd, freightUsd, quantity }].",
       "editor": "json",
       "default": []
     }
