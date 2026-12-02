@@ -1,0 +1,13 @@
+name: Keep Render Warm
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render health and sitemap
+        run: |
+          curl -fsS --max-time 30 https://tariff-edge.onrender.com/health > /dev/null
+          curl -fsS --max-time 20 https://tariff-edge.onrender.com/sitemap.xml > /dev/null
