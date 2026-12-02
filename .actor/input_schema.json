@@ -28,6 +28,7 @@
       "type": "string",
       "description": "Harmonized System code, e.g. '850760' or '8507.60.00'. Optional if Product Description / Keyword is provided.",
       "editor": "textfield",
+      "default": "850760",
       "prefill": "850760"
     },
     "query": {
@@ -35,6 +36,7 @@
       "type": "string",
       "description": "Product name or keyword (e.g. 'lithium-ion battery', 'solar panels', 'cotton t-shirt').",
       "editor": "textfield",
+      "default": "lithium-ion battery",
       "prefill": "lithium-ion battery"
     },
     "originCountry": {
